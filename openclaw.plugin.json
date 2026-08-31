@@ -1,0 +1,44 @@
+{
+  "id": "waxum",
+  "channels": ["waxum"],
+  "configSchema": {
+    "type": "object",
+    "properties": {}
+  },
+  "channelConfigs": {
+    "waxum": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "baseUrl": {
+            "type": "string",
+            "description": "waxum base URL, e.g. http://127.0.0.1:3451",
+            "default": "http://127.0.0.1:3451"
+          },
+          "token": {
+            "type": "string",
+            "description": "waxum bearer token"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "waxum session id (must already be paired via waxum itself)"
+          },
+          "dmPolicy": {
+            "type": "string",
+            "enum": ["allowlist", "pairing", "open"],
+            "default": "allowlist"
+          },
+          "allowFrom": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Phone numbers/JIDs allowed to DM when dmPolicy is allowlist"
+          }
+        },
+        "required": ["token", "sessionId"]
+      },
+      "uiHints": {
+        "token": { "sensitive": true }
+      }
+    }
+  }
+}
